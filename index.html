@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>寶可夢數學對戰 PokéMath</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== START SCREEN ===== -->
+<div id="start-screen" class="screen active">
+  <div class="start-bg">
+    <div class="star" style="top:10%;left:15%;animation-delay:0s"></div>
+    <div class="star" style="top:20%;left:80%;animation-delay:0.5s"></div>
+    <div class="star" style="top:70%;left:10%;animation-delay:1s"></div>
+    <div class="star" style="top:80%;left:70%;animation-delay:1.5s"></div>
+    <div class="star" style="top:40%;left:50%;animation-delay:0.8s"></div>
+    <div class="star" style="top:60%;left:30%;animation-delay:0.3s"></div>
+  </div>
+  <div class="title-container">
+    <div class="title-logo">
+      <div class="logo-pokeball">
+        <div class="pb-top"></div>
+        <div class="pb-band"><div class="pb-btn"></div></div>
+        <div class="pb-bottom"></div>
+      </div>
+      <div class="logo-text">
+        <div class="logo-main">POKÉMATH</div>
+        <div class="logo-sub">數學對戰冒險</div>
+      </div>
+    </div>
+    <div class="title-pokemon-wrap">
+      <img id="title-pokemon-img" src="" alt="starter" class="title-pokemon-img" />
+      <div class="title-pokemon-glow"></div>
+    </div>
+    <div class="title-buttons">
+      <button class="pixel-btn btn-red" id="start-btn">
+        <span class="btn-icon">▶</span> 開始遊戲
+      </button>
+      <button class="pixel-btn btn-blue" id="collection-btn">
+        <span class="btn-icon">📦</span> 我的收藏
+      </button>
+      <button class="pixel-btn btn-green" id="how-to-btn">
+        <span class="btn-icon">❓</span> 遊戲說明
+      </button>
+    </div>
+    <div class="music-control-wrap">
+      <button class="music-toggle-btn" id="music-toggle" title="背景音樂開/關">
+        <span class="music-icon">🔊</span>
+      </button>
+    </div>
+    <div class="title-footer pixel-text">按 A/B/C/D 鍵快速作答</div>
+    <div class="creator-credit pixel-text-xs">Created by 陳蛋</div>
+  </div>
+  <div class="scanlines"></div>
+</div>
+
+<!-- ===== HOW TO PLAY ===== -->
+<div id="howto-screen" class="screen">
+  <div class="modal-frame">
+    <div class="modal-header">
+      <span class="pixel-text">❓ 遊戲說明</span>
+      <button class="pixel-btn btn-small" id="close-howto">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="howto-item">
+        <div class="howto-icon">⚔️</div>
+        <div class="howto-text pixel-text-sm">答對題目 → 攻擊對手 HP-1</div>
+      </div>
+      <div class="howto-item">
+        <div class="howto-icon">🛡️</div>
+        <div class="howto-text pixel-text-sm">答錯題目 → 對手反擊 HP-1</div>
+      </div>
+      <div class="howto-item">
+        <div class="howto-icon">❤️</div>
+        <div class="howto-text pixel-text-sm">每隻寶可夢初始 HP = 3</div>
+      </div>
+      <div class="howto-item">
+        <div class="howto-icon">🎯</div>
+        <div class="howto-text pixel-text-sm">擊敗對手 → 捕獲寶可夢</div>
+      </div>
+      <div class="howto-item">
+        <div class="howto-icon">✨</div>
+        <div class="howto-text pixel-text-sm">連勝2場 → 寶可夢進化！</div>
+      </div>
+      <div class="howto-item">
+        <div class="howto-icon">🔢</div>
+        <div class="howto-text pixel-text-sm">題目範圍：1-12 乘除法</div>
+      </div>
+    </div>
+    <button class="pixel-btn btn-red full-btn" id="start-from-howto">▶ 開始遊戲</button>
+  </div>
+  <div class="scanlines"></div>
+</div>
+
+<!-- ===== BATTLE SCREEN ===== -->
+<div id="battle-screen" class="screen">
+  <div class="nds-device">
+    <!-- Top screen (battle area) -->
+    <div class="nds-top-screen">
+      <div class="battle-bg" id="battle-bg">
+        <div class="bg-layer bg-layer-1" id="bg-layer-1"></div>
+        <div class="bg-layer bg-layer-2" id="bg-layer-2"></div>
+        <div class="bg-layer bg-layer-3" id="bg-layer-3"></div>
+        <!-- Opponent side -->
+        <div class="battle-opponent-side">
+          <div class="status-card opponent-card" id="opponent-card">
+            <div class="status-name" id="opponent-name">???</div>
+            <div class="hp-row">
+              <span class="hp-label">HP</span>
+              <div class="hp-track">
+                <div class="hp-fill" id="opponent-hp-bar"></div>
+              </div>
+            </div>
+            <div class="hp-numbers" id="opponent-hp-num">3 / 3</div>
+          </div>
+          <div class="pokemon-platform opponent-platform">
+            <div class="pokemon-wrap opponent-wrap" id="opponent-wrap">
+              <img id="opponent-img" src="" alt="opponent" class="battle-pokemon" />
+            </div>
+            <div class="platform-shadow"></div>
+          </div>
+        </div>
+
+        <!-- Player side -->
+        <div class="battle-player-side">
+          <div class="pokemon-platform player-platform">
+            <div class="pokemon-wrap player-wrap" id="player-wrap">
+              <img id="player-img" src="" alt="player" class="battle-pokemon player-pokemon" />
+            </div>
+            <div class="platform-shadow"></div>
+          </div>
+          <div class="status-card player-card" id="player-card">
+            <div class="status-name" id="player-name">???</div>
+            <div class="hp-row">
+              <span class="hp-label">HP</span>
+              <div class="hp-track">
+                <div class="hp-fill" id="player-hp-bar"></div>
+              </div>
+            </div>
+            <div class="hp-numbers" id="player-hp-num">3 / 3</div>
+            <div class="wins-row">
+              <span class="wins-label pixel-text-xs">連勝</span>
+              <div class="wins-dots" id="wins-dots">
+                <div class="win-dot" id="dot-0"></div>
+                <div class="win-dot" id="dot-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-indicator" id="stage-indicator">Stage 1</div>
+      </div>
+    </div>
+
+  <!-- Bottom screen (message + questions) -->
+  <div class="nds-bottom-screen">
+    <div class="nds-hinge">
+      <div class="nds-hinge-dot"></div>
+      <div class="nds-hinge-dot"></div>
+      <div class="nds-hinge-dot"></div>
+    </div>
+      <div class="message-area" id="message-area">
+        <div class="message-cursor">▶</div>
+        <div class="message-content" id="message-text">準備戰鬥！</div>
+      </div>
+      <div class="question-area" id="question-area">
+        <div class="question-display" id="question-text">8 × 6 = ?</div>
+        <div class="choices-grid" id="choices-grid">
+          <button class="choice-btn" data-idx="0"><span class="key-hint">A</span></button>
+          <button class="choice-btn" data-idx="1"><span class="key-hint">B</span></button>
+          <button class="choice-btn" data-idx="2"><span class="key-hint">C</span></button>
+          <button class="choice-btn" data-idx="3"><span class="key-hint">D</span></button>
+        </div>
+        <div class="keyboard-hint pixel-text-xs">鍵盤 A/B/C/D 快速作答</div>
+      </div>
+    </div>
+  </div>
+  <div class="scanlines"></div>
+</div>
+
+<!-- ===== CATCH SCREEN ===== -->
+<div id="catch-screen" class="screen">
+  <div class="catch-container">
+    <div class="catch-title pixel-text">🎉 捕獲成功！</div>
+    <div class="catch-scene">
+      <div class="catch-pokeball-anim" id="catch-ball-anim">
+        <div class="throw-ball">
+          <div class="pb-catch-top"></div>
+          <div class="pb-catch-band"><div class="pb-catch-btn"></div></div>
+          <div class="pb-catch-bottom"></div>
+        </div>
+      </div>
+      <div class="catch-pokemon-wrap">
+        <img id="catch-pokemon-img" src="" alt="caught" class="catch-pokemon-img" />
+        <div class="catch-sparkles">
+          <div class="sparkle s1">✦</div>
+          <div class="sparkle s2">✦</div>
+          <div class="sparkle s3">✦</div>
+          <div class="sparkle s4">✦</div>
+        </div>
+      </div>
+    </div>
+    <div class="catch-info-box">
+      <div class="catch-pokemon-name pixel-text" id="catch-name">???</div>
+      <div class="catch-message pixel-text-sm" id="catch-message">加入了你的收藏！</div>
+    </div>
+    <button class="pixel-btn btn-red full-btn" id="continue-btn">繼續冒險 ▶</button>
+  </div>
+  <div class="scanlines"></div>
+</div>
+
+<!-- ===== EVOLVE SCREEN ===== -->
+<div id="evolve-screen" class="screen">
+  <div class="evolve-container">
+    <div class="evolve-header pixel-text">✨ 寶可夢進化！ ✨</div>
+    <div class="evolve-scene">
+      <div class="evolve-before-wrap">
+        <div class="evolve-pokemon-frame before-frame">
+          <img id="evolve-before-img" src="" alt="before" class="evolve-pokemon-img" />
+        </div>
+        <div class="evolve-pokemon-name pixel-text-sm" id="evolve-before-name"></div>
+      </div>
+      <div class="evolve-arrow-wrap">
+        <div class="evolve-arrow pixel-text">⟹</div>
+        <div class="evolve-energy"></div>
+      </div>
+      <div class="evolve-after-wrap">
+        <div class="evolve-pokemon-frame after-frame">
+          <img id="evolve-after-img" src="" alt="after" class="evolve-pokemon-img" />
+        </div>
+        <div class="evolve-pokemon-name pixel-text-sm" id="evolve-after-name"></div>
+      </div>
+    </div>
+    <div class="evolve-flash-overlay" id="evolve-flash"></div>
+    <div class="evolve-message pixel-text" id="evolve-text"></div>
+    <button class="pixel-btn btn-yellow full-btn" id="evolve-continue-btn">太棒了！ ▶</button>
+  </div>
+  <div class="scanlines"></div>
+</div>
+
+<!-- ===== COLLECTION SCREEN ===== -->
+<div id="collection-screen" class="screen">
+  <div class="collection-frame">
+    <div class="collection-header">
+      <button class="pixel-btn btn-small btn-blue" id="back-from-collection">← 返回</button>
+      <span class="pixel-text">📦 寶可夢圖鑑</span>
+      <span class="collection-count pixel-text-xs" id="collection-count">0 / 50</span>
+    </div>
+    <div id="collection-grid" class="collection-grid"></div>
+    <div id="collection-empty" class="collection-empty">
+      <div class="empty-icon">📭</div>
+      <div class="pixel-text-sm">尚未捕獲任何寶可夢！</div>
+      <div class="pixel-text-xs">快去戰鬥吧！</div>
+    </div>
+  </div>
+  <div class="scanlines"></div>
+</div>
+
+<!-- ===== GAME OVER SCREEN ===== -->
+<div id="gameover-screen" class="screen">
+  <div class="gameover-frame">
+    <div class="gameover-title pixel-text" id="gameover-title">戰鬥結束</div>
+    <div class="gameover-pokemon-wrap">
+      <img id="gameover-img" src="" alt="result" class="gameover-pokemon-img" />
+    </div>
+    <div class="gameover-message pixel-text-sm" id="gameover-text"></div>
+    <div class="gameover-stats-box">
+      <div class="stat-row">
+        <span class="pixel-text-xs">總勝場</span>
+        <span class="pixel-text-xs stat-val" id="stat-wins">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="pixel-text-xs">捕獲數量</span>
+        <span class="pixel-text-xs stat-val" id="stat-caught">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="pixel-text-xs">進化次數</span>
+        <span class="pixel-text-xs stat-val" id="stat-evolutions">0</span>
+      </div>
+    </div>
+    <div class="gameover-buttons">
+      <button class="pixel-btn btn-red" id="restart-btn">▶ 再玩一次</button>
+      <button class="pixel-btn btn-blue" id="gameover-collection-btn">📦 查看收藏</button>
+    </div>
+  </div>
+  <div class="scanlines"></div>
+</div>
+
+<audio id="bgm" loop preload="auto">
+  <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+</audio>
+<script src="game.js"></script>
+</body>
+</html>
